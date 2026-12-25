@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#020805">
+  <title>CODE//LYRICS — Matrix Music Visualizer</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <canvas id="matrix" aria-hidden="true"></canvas>
+  <div class="scanlines" aria-hidden="true"></div>
+
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="/">
+        <span class="brand-mark">⌘</span>
+        <span>CODE<span class="brand-slash">//</span>LYRICS</span>
+      </a>
+      <div class="system-status"><span class="status-dot"></span> AUDIO SYSTEM ONLINE</div>
+    </header>
+
+    <section class="hero">
+      <p class="eyebrow">REAL-TIME AUDIO TRANSLATION INTERFACE</p>
+      <h1>LET THE MUSIC<br><span>WRITE THE CODE.</span></h1>
+      <p class="hero-copy">Drop a track. Detect its lyrics. Watch every line become part of the Matrix.</p>
+    </section>
+
+    <section class="workspace">
+      <div class="panel upload-panel">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">01 / INPUT SOURCE</p>
+            <h2>Load your audio</h2>
+          </div>
+          <span class="chip">LOCAL SESSION</span>
+        </div>
+
+        <label class="dropzone" id="dropzone" for="audioFile">
+          <span class="upload-icon">⇧</span>
+          <strong>Drop an audio file here</strong>
+          <span>or <u>browse your device</u></span>
+          <small>MP3 · WAV · M4A · FLAC · OGG · up to 100 MB</small>
+          <input id="audioFile" type="file" accept="audio/*,.mp4,.webm">
+        </label>
+
+        <div class="selected-file" id="selectedFile">NO AUDIO SELECTED</div>
+        <button class="primary-button" id="analyzeButton" disabled>
+          <span>⌁</span> ANALYZE TRACK
+        </button>
+        <div class="progress-wrap hidden" id="progressWrap">
+          <div class="progress-label"><span id="progressText">TRANSCRIBING AUDIO</span><span class="loader"></span></div>
+          <div class="progress-track"><div class="progress-fill"></div></div>
+          <small>The first run downloads the speech-recognition model. This may take a few minutes.</small>
+        </div>
+        <p class="message" id="message" role="status">Your audio is processed locally on this computer.</p>
+      </div>
+
+      <div class="panel player-panel">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">02 / PLAYBACK ENGINE</p>
+            <h2>Now decoding</h2>
+          </div>
+          <span class="live-badge"><span></span> LIVE</span>
+        </div>
+
+        <div class="track-display">
+          <div class="cover-art">
+            <div class="cover-ring"></div>
+            <div class="cover-core">音</div>
+            <div class="cover-eq"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          </div>
+          <div class="track-meta">
+            <strong id="trackName">Awaiting transmission</strong>
+            <span id="trackSub">Upload a song to begin</span>
+            <span class="language-label" id="languageLabel">LANGUAGE: --</span>
+          </div>
+        </div>
+
+        <div class="visualizer" id="visualizer">
+          <canvas id="bars"></canvas>
+        </div>
+
+        <div class="timeline">
+          <span id="currentTime">00:00</span>
+          <input type="range" id="seekBar" min="0" max="1000" value="0" aria-label="Seek">
+          <span id="duration">00:00</span>
+        </div>
+        <div class="controls">
+          <button class="icon-button" id="restartButton" title="Restart">↺</button>
+          <button class="play-button" id="playButton" title="Play" disabled>▶</button>
+          <button class="icon-button" id="muteButton" title="Mute">♫</button>
+          <div class="volume-control"><span>VOL</span><input type="range" id="volume" min="0" max="1" step="0.01" value="0.8"></div>
+        </div>
+        <audio id="audio" crossorigin="anonymous"></audio>
+      </div>
+    </section>
+
+    <section class="panel code-panel">
+      <div class="panel-heading code-heading">
+        <div>
+          <p class="eyebrow">03 / LYRIC COMPILER</p>
+          <h2>Live code stream <span class="cursor">▌</span></h2>
+        </div>
+        <div class="code-stats"><span id="lineCount">0 LINES</span><span id="activeLine">WAITING</span></div>
+      </div>
+      <div class="code-window">
+        <div class="code-toolbar"><span><i></i><i></i><i></i></span><span>matrix_session.js</span><span>UTF-8</span></div>
+        <div class="code-output" id="codeOutput">
+          <div class="placeholder-code">
+            <p><span class="line-no">01</span><span class="comment">// Waiting for audio input...</span></p>
+            <p><span class="line-no">02</span><span class="keyword">const</span> <span class="variable">your_song</span> = <span class="string">"upload.mp3"</span>;</p>
+            <p><span class="line-no">03</span><span class="keyword">await</span> <span class="function">decodeLyrics</span>(your_song);</p>
+            <p><span class="line-no">04</span><span class="comment">// Your music. Rewritten as code.</span></p>
+            <p><span class="line-no">05</span><span class="keyword">while</span> (music.isPlaying) { <span class="cursor">▌</span></p>
+          </div>
+        </div>
+      </div>
+      <div class="code-footer"><span><span class="status-dot"></span> STREAM READY</span><span>SCROLL SYNC: ON</span><span id="transcriptStatus">NO TRACK LOADED</span></div>
+    </section>
+
+    <footer><span>CODE//LYRICS</span><span>BUILT FOR THE FREQUENCY</span><span>v1.0.0</span></footer>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>

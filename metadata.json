@@ -1,0 +1,6 @@
+{
+  "name": "CodeLyrics",
+  "description": "Transform songs and voice recordings into synchronized, syntax-highlighted code streams with real-time audio visualization.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

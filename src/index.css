@@ -1,0 +1,189 @@
+@import "tailwindcss";
+
+:root,
+[data-theme="mono"] {
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --canvas: #09090b;
+  --surface: rgba(15, 15, 18, 0.78);
+  --surface-elevated: rgba(22, 22, 26, 0.92);
+  --border-subtle: rgba(255, 255, 255, 0.1);
+  --border-strong: rgba(255, 255, 255, 0.22);
+  --ink: #f4f4f5;
+  --ink-muted: #9a9aa2;
+  --accent: #f4f4f5;
+  --accent-soft: rgba(255, 255, 255, 0.12);
+  --accent-ink: #09090b;
+  --syn-keyword: #ffffff;
+  --syn-string: #d4d4d8;
+  --syn-ident: #e4e4e7;
+  --syn-comment: #71717a;
+  --syn-fn: #a1a1aa;
+}
+
+[data-theme="slate"] {
+  --canvas: #0b1017;
+  --surface: rgba(14, 20, 29, 0.78);
+  --surface-elevated: rgba(21, 30, 42, 0.92);
+  --border-subtle: rgba(213, 224, 236, 0.12);
+  --border-strong: rgba(213, 224, 236, 0.24);
+  --ink: #f1f6fb;
+  --ink-muted: #8fa2b8;
+  --accent: #d5e0ec;
+  --accent-soft: rgba(213, 224, 236, 0.13);
+  --accent-ink: #0b1017;
+  --syn-keyword: #f1f6fb;
+  --syn-string: #cbd7e5;
+  --syn-ident: #e2ebf4;
+  --syn-comment: #64788f;
+  --syn-fn: #94a8bf;
+}
+
+[data-theme="sepia"] {
+  --canvas: #100d0a;
+  --surface: rgba(22, 18, 14, 0.8);
+  --surface-elevated: rgba(32, 26, 20, 0.92);
+  --border-subtle: rgba(234, 223, 208, 0.12);
+  --border-strong: rgba(234, 223, 208, 0.24);
+  --ink: #f7f1e7;
+  --ink-muted: #aa9b88;
+  --accent: #eadfd0;
+  --accent-soft: rgba(234, 223, 208, 0.13);
+  --accent-ink: #100d0a;
+  --syn-keyword: #f7f1e7;
+  --syn-string: #dfd3c2;
+  --syn-ident: #eee6d8;
+  --syn-comment: #827261;
+  --syn-fn: #baa790;
+}
+
+[data-theme="ink"] {
+  --canvas: #090c14;
+  --surface: rgba(14, 18, 30, 0.8);
+  --surface-elevated: rgba(21, 27, 43, 0.92);
+  --border-subtle: rgba(220, 225, 242, 0.12);
+  --border-strong: rgba(220, 225, 242, 0.24);
+  --ink: #f2f4fb;
+  --ink-muted: #929bb8;
+  --accent: #dce1f2;
+  --accent-soft: rgba(220, 225, 242, 0.13);
+  --accent-ink: #090c14;
+  --syn-keyword: #f2f4fb;
+  --syn-string: #cdd3ea;
+  --syn-ident: #e2e6f5;
+  --syn-comment: #667096;
+  --syn-fn: #949ec4;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--canvas);
+    color: var(--ink);
+    min-height: 100%;
+    transition: background-color 450ms ease;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono-code {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  input[type="range"].studio-range {
+    -webkit-appearance: none;
+    appearance: none;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  input[type="range"].studio-range::-webkit-slider-runnable-track {
+    height: 4px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.18);
+  }
+
+  input[type="range"].studio-range::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    height: 12px;
+    width: 12px;
+    border-radius: 999px;
+    background: #ffffff;
+    box-shadow: 0 0 12px rgba(255, 255, 255, 0.5);
+    margin-top: -4px;
+    transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  input[type="range"].studio-range:hover::-webkit-slider-thumb {
+    transform: scale(1.25);
+  }
+
+  input[type="range"].studio-range::-moz-range-track {
+    height: 4px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.18);
+  }
+
+  input[type="range"].studio-range::-moz-range-thumb {
+    height: 12px;
+    width: 12px;
+    border: none;
+    border-radius: 999px;
+    background: #ffffff;
+  }
+}
+
+.studio-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.studio-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.studio-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@keyframes lyricCaret {
+  0%,
+  45% {
+    opacity: 1;
+  }
+  55%,
+  100% {
+    opacity: 0.15;
+  }
+}
+
+.lyric-caret {
+  animation: lyricCaret 0.85s ease-in-out infinite;
+}
